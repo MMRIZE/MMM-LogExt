@@ -4,6 +4,7 @@
   "description": "A module for MagicMirror² to deliver the logs from frontend to backend and more features.",
   "main": "MMM-LogExt.js",
   "scripts": {
+    "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-LogExt/demo.config.js node --run start:dev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
