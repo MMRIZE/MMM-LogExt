@@ -40,7 +40,7 @@ git pull
 
 Put this module on top than other modules in config as far as possible.
 
-```sh
+```js
     {
       module: "MMM-LogExt",
       config: {}
