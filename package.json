@@ -3,9 +3,12 @@
   "version": "1.0.1",
   "description": "A module for MagicMirror² to deliver the logs from frontend to backend and more features.",
   "main": "MMM-LogExt.js",
+  "type": "commonjs",
   "scripts": {
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-LogExt/demo.config.js node --run start:dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "test": "node --run lint"
   },
   "repository": {
     "type": "git",
@@ -21,5 +24,10 @@
   "bugs": {
     "url": "https://github.com/MMRIZE/MMM-LogExt/issues"
   },
-  "homepage": "https://github.com/MMRIZE/MMM-LogExt#readme"
+  "homepage": "https://github.com/MMRIZE/MMM-LogExt#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
 }
