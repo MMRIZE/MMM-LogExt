@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "echo": {
+      "type": "boolean",
+      "default": true,
+      "description": "Also show captured log and notification messages in the browser console"
+    },
+    "notificationMonitor": {
+      "description": "JavaScript callback(notification, payload, senderName) that returns a string for notification logging"
+    },
+    "beforeContext": {
+      "description": "JavaScript callback({method, location, stack, context}) that returns text before the log context"
+    },
+    "afterContext": {
+      "description": "JavaScript callback({method, location, stack, context}) that returns text after the log context"
+    },
+    "replaceJSON": {
+      "description": "JavaScript JSON.stringify replacer callback(key, value)"
+    }
+  }
+}
