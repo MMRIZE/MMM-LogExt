@@ -5,7 +5,7 @@ const bodyParser = require("body-parser")
 module.exports = nodeHelper.create({
   start: function () {
     this.expressApp.use(bodyParser.urlencoded({ extended: true }))
-    this.expressApp.post('/logext', bodyParser.json(), bodyParser.text(), (req, res, next) => {
+    this.expressApp.post('/logext', bodyParser.json(), bodyParser.text(), (req, res) => {
       // if req.body is string (from fetch), parse it to JSON, otherwise it's already JSON (from sendBeacon)
       try {
         let {method, context} = (typeof req.body === 'string') ? JSON.parse(req.body) : req.body

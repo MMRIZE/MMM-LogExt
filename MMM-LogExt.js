@@ -3,7 +3,7 @@
 Module.register("MMM-LogExt", {
   defaults: {
     echo: true,
-    notificationMonitor: (notification, payload, senderName) => {
+    notificationMonitor: () => {
       return ''
     },
     beforeContext: ({method, location}) => {
@@ -59,7 +59,7 @@ Module.register("MMM-LogExt", {
       )
     }
     */
-    
+
     const beforeContext = (typeof this.config.beforeContext === 'function') ? this.config.beforeContext : this.fallbacks.beforeContext
     const afterContext = (typeof this.config.afterContext === 'function') ? this.config.afterContext : this.fallbacks.afterContext
     const filtered = (value) => {
@@ -84,16 +84,16 @@ Module.register("MMM-LogExt", {
       const msg = stack[0]
       const location = `${stack[1].split('/').at(-1)}`.replaceAll(')', '')
       const context = [
-        '[UNHANDLED REJECTION]', 
-        ...filtered(beforeContext({method: 'error', location, stack, context:msg})), 
-        msg, 
+        '[UNHANDLED REJECTION]',
+        ...filtered(beforeContext({method: 'error', location, stack, context:msg})),
+        msg,
         ...filtered(afterContext({method: 'error', location, stack, context:msg}))
       ]
       this.send({method: 'error', context})
       if (this.config.echo) console.error(event.reason.stack)
       return false
     }
-    
+
     const logLevel = config.logLevel
     for (let method of Object.keys(Log)) {
       if (!logLevel.includes(method.toLocaleUpperCase())) continue
@@ -102,9 +102,9 @@ Module.register("MMM-LogExt", {
         let stack = new Error().stack
         stack = stack.split('\n').slice(2)
         let location = stack[0].trim().split('/').at(-1).replaceAll(')', '')
-        
+
         let context = [
-          ...filtered(beforeContext({method, location, stack, context:args})), 
+          ...filtered(beforeContext({method, location, stack, context:args})),
           ...args,
           ...filtered(afterContext({method, location, stack, context:args}))
         ]
